@@ -11,12 +11,15 @@ jobs:
         with:
           distribution: 'zulu'
           java-version: '17'
+      - name: Install Gradle 8.7
+        run: |
+          wget -q https://services.gradle.org/distributions/gradle-8.7-bin.zip
+          unzip -q gradle-8.7-bin.zip
+          echo "$PWD/gradle-8.7/bin" >> $GITHUB_PATH
       - name: Create local.properties
         run: echo "sdk.dir=$ANDROID_HOME" > local.properties
-      - name: Make gradlew executable
-        run: chmod +x ./gradlew
       - name: Build APK
-        run: ./gradlew assembleDebug
+        run: gradle assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
